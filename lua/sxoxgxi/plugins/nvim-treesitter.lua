@@ -17,6 +17,10 @@ return {
       'vimdoc',
     },
     auto_install = true,
+    -- LaTeX/BibTeX highlighting comes from VimTeX's own syntax engine; the
+    -- tree-sitter grammars also fail to build here (tree-sitter CLI too old),
+    -- so stop auto_install from trying on every .tex/.bib buffer.
+    ignore_install = { 'latex', 'bibtex' },
     highlight = {
       enable = true,
       additional_vim_regex_highlighting = { 'ruby' },
